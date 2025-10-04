@@ -1,0 +1,81 @@
+---
+title: "Github Example Document"
+format: html
+editor: visual
+---
+
+**Introduction**
+
+This Quarto document will serve to showcase what I have learned in PUBH 6851. I will go through summary statistics and data visualization. I will use the Plotting Data from class.
+
+```{r}
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(ggthemes)
+library(data.table)
+```
+
+```{r}
+dfr <- readr::read_csv("PlottingData.csv")
+```
+
+First I imported the data set and libraries I needed.
+
+```{r}
+names (dfr)
+```
+
+```{r}
+head (dfr)
+```
+
+```{r}
+unique(dfr$Diabetes)
+```
+
+```{r}
+table (dfr$Diabetes, dfr$Obesity)
+```
+
+```{r}
+dfr %>% 
+  filter(Obesity == "Yes") %>% 
+  select(Obesity, Diabetes)
+```
+
+Above I looked at the unique elements of the data and the first few rows. After seeing the unique variables I decided to specifically look at the diabetes and obesity variable. I created a table using the variable answers, as I figured obesity and diabetes may be correlated, and then pulled the diabetes variable for everyone who had obesity. Next I will create some plots using the data.
+
+```{r}
+dfr %>% ggplot2::ggplot(
+ aes(
+x = Obesity,
+fill = Obesity,
+y = dBP
+ )
+) + geom_boxplot() + labs( title = "Diastolic Blood Pressure", subtitle =
+"Grouped by obesity status") + ggthemes::theme_stata()
+```
+
+Here is an example of a box plot of dBP by obesity. I chose this as an example as I was curious how dBP would change would obesity status. The mean dBP seems slightly higher for the "No" group than "Yes" but the two boxes are close in range.
+
+```{r}
+dfr %>% ggplot2::ggplot(
+  aes(
+    x = Age,
+    y = dBP
+  )
+) +
+  geom_point(
+    shape = 1,
+    size = 3,
+  ) +
+  labs(
+    title = "Age vs. Diastolic Blood Pressure",
+  ) +
+  ggthemes::theme_stata()
+```
+
+Next I stuck with the dBP theme and made a scatter plot by age, which shows most participants were between 40 and 80 years of age and that dBP was usually between 80-90.
+
+This was a quick example of what I learned in Intro to R. Thanks for a great class!
